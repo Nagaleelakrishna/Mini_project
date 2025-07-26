@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pending Feedback</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #d6f1f5, #aedec8);
+            font-family: 'Roboto', sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .btn {
+            margin: 3px;
+        }
+
+        .text-warning {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Pending Feedback</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+        <tr>
+            <th>ID</th>
+            <th>Roll Number</th>
+            <th>Category</th>
+            <th>Feedback</th>
+            <th>Response</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for feedback in feedbacks %}
+        <tr>
+            <form method="POST" action="{{ url_for('respond_pending_feedback') }}">
+                <input type="hidden" name="feedback_id" value="{{ feedback.id }}">
+                <td>{{ feedback.id }}</td>
+                <td>{{ feedback.student_roll_number }}</td>                
+                <td>{{ feedback.category }}</td>
+                <td>{{ feedback.feedback_text }}</td>
+                <td>
+                    <textarea name="response" class="form-control" rows="2" required></textarea>
+                </td>
+                <td>
+                    <span class="text-warning">Pending</span>
+                </td>
+                <td>
+                    <button type="submit" name="action" value="resolve" class="btn btn-success btn-sm">Resolve</button>
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('view_feedback') }}" class="btn btn-secondary">⬅ Back to All Feedback</a>
+    </div>
+</div>
+</body>
+</html>

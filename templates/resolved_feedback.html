@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resolved Feedback</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #d6f1f5, #aedec8);
+            font-family: 'Roboto', sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            margin: 3px;
+        }
+
+        .completed {
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Resolved Feedback</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+        <tr>
+            <th>ID</th>
+            <th>Roll Number</th>
+            <th>Category</th>
+            <th>Feedback</th>
+            <th>Response</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for feedback in feedbacks %}
+        <tr>
+            <td>{{ feedback.id }}</td>
+            <td>{{ feedback.student_roll_number or 'Anonymous' }}</td>
+            <td>{{ feedback.category }}</td>
+            <td>{{ feedback.feedback_text }}</td>
+            <td>{{ feedback.response }}</td>
+            <td><span class="completed">✅ {{ feedback.status }}</span></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('management_home') }}" class="btn btn-secondary">⬅ Back to Home</a>
+    </div>
+</div>
+</body>
+</html>

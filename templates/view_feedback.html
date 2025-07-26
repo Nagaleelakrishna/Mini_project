@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Feedback - Management View</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #d6f1f5, #aedec8);
+            font-family: 'Roboto', sans-serif;
+            padding: 30px;
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .btn {
+            margin-top: 10px;
+            margin-left: 40px;
+        }
+
+        .completed {
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>All Feedback History - Management</h2>
+
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+        <tr>
+            <th>ID</th>
+            <th>Roll Number</th>
+            <th>Category</th>
+            <th>Feedback</th>
+            <th>Response</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for feedback in feedbacks %}
+        <tr>
+            <form method="POST" action="{{ url_for('respond_pending_feedback') }}">
+                <input type="hidden" name="feedback_id" value="{{ feedback.id }}">
+                <td>{{ feedback.id }}</td>
+                <td>{{ feedback.student_roll_number or 'Anonymous' }}</td>
+                <td>{{ feedback.category }}</td>
+                <td>{{ feedback.feedback_text }}</td>
+                <td>
+                    {% if feedback.status != 'Pending' %}
+                        {{ feedback.response }}
+                    {% else %}
+                        <textarea name="response" class="form-control" rows="2" required></textarea>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if feedback.status == 'Pending' %}
+                        <span class="text-warning font-weight-bold">Pending</span>
+                    {% elif feedback.status == 'Resolved' %}
+                        <span class="completed">✅ Resolved </span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if feedback.status != 'Pending' %}
+                        <span class="completed">✅ Completed</span>
+                    {% else %}
+                        <button type="submit" name="action" value="resolve" class="btn btn-success btn-sm"> Resolve </button>
+                    {% endif %}
+                </td>
+            </form>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('management_home') }}" class="btn btn-secondary">⬅ Back to Home</a>
+    </div>
+</div>
+</body>
+</html>

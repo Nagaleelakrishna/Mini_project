@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Warden Gate Pass Requests</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(135deg, #a0c0b3c8, #a8d779df);
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    .top-bar {
+      text-align: right;
+      margin-bottom: 20px;
+    }
+
+    .top-bar a button {
+      padding: 10px 20px;
+      background-color: #2c3e50;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+    }
+
+    .top-bar a button:hover {
+      background-color: #81b269;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      background-color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 13px;
+      border: 1px solid #ddd;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 1000;
+      color: #34495e;
+      vertical-align: middle;
+    }
+
+    th {
+      background-color: #124e76;
+      color: white;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f8f9fc;
+    }
+
+    tr:hover {
+      background-color: #e9eff6;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-weight: 700;
+      color: #555;
+    }
+
+    select {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+      font-weight: 500;
+      width: 180px;
+    }
+
+    button {
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #219150;
+      transform: scale(1.05);
+    }
+
+    .reject-btn {
+      background-color: #e74c3c;
+    }
+
+    .reject-btn:hover {
+      background-color: #c0392b;
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(255, 0, 0, 0.4);
+    }
+
+    @media (max-width: 600px) {
+      table {
+        font-size: 14px;
+      }
+
+      th, td {
+        padding: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="{{ url_for('warden_home') }}">
+      <button>Return to Home</button>
+    </a>
+  </div>
+
+  <h1>Pending Gate Pass Requests</h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Student ID</th>
+        <th>Student Name</th>
+        <th>Outing Type</th>
+        <th>Purpose</th>
+        <th>Outing Time</th>
+        <th>Expected Return</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for request in requests %}
+      <tr>
+        <td><strong>{{ request[1] }}</strong></td>
+        <td><strong>{{ request[2] }}</strong></td>
+        <td><strong>{{ request[3] }}</strong></td>
+        <td><strong>{{ request[4] }}</strong></td>
+        <td><strong>{{ request[5] | datetime_indian }}</strong></td>
+        <td><strong>{{ request[6] | datetime_indian }}</strong></td>
+        <td>
+          <div style="display: flex; justify-content: center; gap: 20px;">
+            <form action="{{ url_for('warden_accept_request', id=request[0]) }}" method="POST">
+              <label for="accepted_by">Accepted By:</label>
+              <select name="accepted_by" id="accepted_by" required>
+                <option value="">None</option>
+                <option value="Warden">Warden</option>
+                <option value="Principal">Principal</option>
+                <option value="Head of Department">Head of Department</option>
+              </select>
+              <button type="submit">Accept</button>
+            </form>
+      
+            <form action="{{ url_for('warden_reject_request', id=request[0]) }}" method="POST">
+              <label for="rejected_by">Rejected By:</label>
+              <select name="rejected_by" id="rejected_by" required>
+                <option value="">None</option>
+                <option value="Warden">Warden</option>
+                <option value="Principal">Principal</option>
+                <option value="Head of Department">Head of Department</option>
+              </select>
+              <button type="submit" class="reject-btn">Reject</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

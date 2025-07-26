@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gate Pass Request</title>
+</head>
+<body>
+    <h2>Gate Pass Form</h2>
+    <form method="POST" action="/gate_pass">
+        <label for="student_roll_number">Roll Number:</label>
+        <input type="text" name="student_roll_number" required><br><br>
+
+        <label for="student_name">Student Name:</label>
+        <input type="text" name="student_name" required><br><br>
+
+        <label for="outing_type">Outing Type:</label>
+        <select name="outing_type" required>
+            <option value="Home">Home</option>
+            <option value="Local">Local</option>
+        </select><br><br>
+
+        <label for="purpose">Purpose:</label>
+        <textarea name="purpose" required></textarea><br><br>
+
+        <label for="outing_time">Outing Time:</label>
+        <input type="datetime-local" name="outing_time" required><br><br>
+
+        <label for="expected_return">Expected Return:</label>
+        <input type="datetime-local" name="expected_return" required><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

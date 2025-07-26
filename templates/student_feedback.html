@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback History</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: linear-gradient(135deg, #abdfc9de, #96c06ccf); margin: 0; padding: 20px; color: #333; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+        .container { max-width: 850px; width: 100%; background: rgba(255, 255, 255, 0.9); border-radius: 15px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); padding: 30px; overflow-x: auto; }
+        h2 { text-align: center; margin-bottom: 20px; color: #080c10; font-size: 2.5em; font-weight: bold; letter-spacing: 1px; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 1em; min-width: 600px; }
+        th, td { padding: 12px; text-align: left; transition: background-color 0.3s ease; }
+        th { background-color: #2980b9; color: #fff; font-weight: bold; text-transform: uppercase; }
+        td { background-color: #ffffff; color: #2c3e50; border-bottom: 1px solid #ddd; }
+        tr:nth-child(even) td { background-color: #f8f9fa; }
+        td:hover { background-color: #eaf6ff; }
+        .no-response { color: #e74c3c; font-weight: bold; }
+        .status-pending { color: #f39c12; font-weight: bold; }
+        .status-resolved { color: #27ae60; font-weight: bold; }
+        @media (max-width: 600px) {
+            th, td { padding: 10px; font-size: 0.9em; }
+            h2 { font-size: 1.8em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Your Feedback History</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Roll Number</th>
+                    <th>Feedback</th>
+                    <th>Category</th>
+                    <th>Response</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if feedbacks %}
+                    {% for feedback in feedbacks %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        
+                        <td>{{ feedback.student_roll_number }}</td>
+                        <td>{{ feedback.feedback_text }}</td>
+                        <td>{{ feedback.category }}</td>
+                        <td class="{{ 'no-response' if not feedback.response }}">{{ feedback.response or 'No response yet' }}</td>
+                        <td class="{{ 'status-pending' if feedback.status == 'Pending' else 'status-resolved' }}">{{ feedback.status }}</td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="6" style="text-align:center;">You have not submitted any feedback with your roll number.</td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="{{ url_for('feedback_form') }}">
+                <button style="padding: 12px 30px; font-size: 16px; font-weight: bold; background-color: #2980b9; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s ease;">
+                    ⬅️ Back to Form
+                </button>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

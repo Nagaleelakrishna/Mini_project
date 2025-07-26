@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rejected Requests</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            background: linear-gradient(135deg, #abdfc9d2, #ad8989d8);
+            padding: 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            border-radius: 12px;
+            padding: 30px;
+            border: 2px solid #ccc;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            background-color: #ffffff;
+        }
+
+        .home-button {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .home-button a button {
+            padding: 10px 20px;
+            background-color: #96211dcc;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        .home-button a button:hover {
+            background-color: #d67f68;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5em;
+            color: #470e0cdf;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            font-weight: 700;
+            border-bottom: 1px solid #ddd;
+            font-size: 16px;
+        }
+
+        th {
+            background-color: #96211dcc;
+            color: white;
+            position: relative;
+        }
+
+        th::after {
+            content: '';
+            display: block;
+            width: 100%;
+            height: 5px;
+            background: #871511c7;
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        tr {
+            transition: transform 0.2s ease;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        @media (max-width: 600px) {
+            th, td {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="home-button">
+            <a href="{{ url_for('warden_home') }}">
+                <button>Return to Home</button>
+            </a>
+        </div>
+
+        <h1>Rejected Gate Pass Requests</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student ID</th>
+                    <th>Outing Type</th>
+                    <th>Purpose</th>
+                    <th>Outing Time</th>
+                    <th>Expected Return</th>
+                    <th>Rejected By</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for request in requests %}
+            <tr>
+                <td>{{ request['id'] }}</td>
+                <td>{{ request['student_roll_number'] }}</td>
+                <td>{{ request['outing_type'] }}</td>
+                <td>{{ request['purpose'] }}</td>
+                
+                <td>{{ request['outing_time'] | datetime_indian }}</td>
+                
+                <td>{{ request['expected_return'] | datetime_indian }}</td>
+                
+                <td>{{ request['rejected_by'] or 'N/A' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Mess Menu</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"> <!-- Font Awesome for icons -->
+    <style>
+        body {
+            background-color: #e9ecef; 
+            color: #343a40; 
+            padding: 20px; 
+        }
+
+        .container {
+            max-width: 600px; 
+            background-color: #fff; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15); 
+            padding: 30px; 
+            margin: auto; 
+            animation: fadeIn 0.5s ease-in; 
+        }
+
+        h1 {
+            text-align: center; 
+            color: #007bff; 
+            margin-bottom: 20px; 
+            font-size: 2.5rem; 
+        }
+
+        label {
+            font-weight: bold; 
+            margin-top: 10px; 
+        }
+
+        button {
+            width: 100%; 
+            margin-top: 20px;
+            transition: background-color 0.3s ease; 
+        }
+
+        button:hover {
+            background-color: #0056b3; 
+        }
+
+        textarea {
+            resize: none; 
+            height: 100px; 
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .form-control:focus {
+            border-color: #007bff; 
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); 
+        }
+    </style>
+</head>
+<body>
+    <div class="container"> 
+        <h1><i class="fas fa-utensils"></i> Update Mess Menu</h1>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<form method="POST" action="{{ url_for('update_mess') }}">
+  <label for="day_of_week">Day of Week:</label>
+  <select name="day_of_week" class="form-control" required>
+    {% for day in ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'] %}
+      <option value="{{ day }}">{{ day }}</option>
+    {% endfor %}
+  </select>
+
+  <label for="meal_type">Meal Type:</label>
+  <select name="meal_type" class="form-control" required>
+    <option value="Breakfast">Breakfast</option>
+    <option value="Lunch">Lunch</option>
+    <option value="Dinner">Dinner</option>
+  </select>
+
+  <label for="new_menu">New Menu:</label>
+  <input type="text" name="new_menu" class="form-control" required>
+  <div class="d-flex justify-content-between mt-4">
+    <div>
+      <button type="submit" class="btn btn-primary px-4">Update Menu</button>
+    </div>
+    <div>
+      <a href="{{ url_for('warden_home') }}" class="btn btn-secondary px-4">Return to Home</a>
+    </div>
+  </div>
+</form>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

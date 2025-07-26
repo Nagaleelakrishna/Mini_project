@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Study Hours</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: url('/static/study2.jpeg') no-repeat center center fixed;
+            background-size: cover;
+            color: #2c3e50;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 0;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 12px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 40px;
+            text-align: center;
+        }
+
+        h1 {
+            margin-bottom: 30px;
+            color: #34495e;
+            font-size: 2.8em;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            font-size: 1em;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        td {
+            background-color: #f8f9fa;
+            color: #34495e;
+        }
+
+        td:hover {
+            background-color: #dfe6e9;
+        }
+
+        tr:nth-child(even) td {
+            background-color: #f2f4f7;
+        }
+
+        @media (max-width: 600px) {
+            th, td {
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 2.2em;
+            }
+        }
+
+        .btn-scroll {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            padding: 15px 20px;
+            font-size: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            display: none;
+            z-index: 99;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-scroll:hover {
+            background-color: #b0b6ba;
+        }
+
+        .back-button {
+            margin-top: 30px;
+        }
+
+        .back-button a {
+            background-color: #4c4f53;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+
+        .back-button a:hover {
+            background-color: #10323d;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Your Study Hours for {{ branch_name }}</h1>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Faculty</th>
+                    <th>Classroom</th>
+                    <th>Time</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for hour in study_hours %}
+                <tr>
+                    <td>{{ hour['subject'] }}</td>
+                    <td>{{ hour['faculty'] }}</td>
+                    <td>{{ hour['classroom'] }}</td>
+                    <td>{{ hour['time'] | time_indian }}</td>
+                    <td>{{ hour['date'] | date_indian }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" style="text-align:center;">No study hours scheduled for your branch at this time.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="back-button">
+            <a href="{{ url_for('student_home') }}"> Back to Home</a>
+        </div>
+    </div>
+    <button onclick="scrollToTop()" class="btn-scroll" id="btnScrollTop">↑</button>
+
+    <script>
+        window.onscroll = function() { toggleScrollButton(); };
+
+        function toggleScrollButton() {
+            const btn = document.getElementById('btnScrollTop');
+            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                btn.style.display = 'block';
+            } else {
+                btn.style.display = 'none';
+            }
+        }
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+
+</body>
+</html>

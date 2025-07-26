@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Study Hours</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f4f4f4; 
+            color: #333; 
+            display: flex; 
+            justify-content: center;
+            align-items: center; 
+            height: 100vh; 
+            padding: 20px; 
+        }
+
+        .container {
+            max-width: 800px; 
+            background-color: white; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); 
+            padding: 20px; 
+            animation: fadeIn 0.5s ease-in; 
+        }
+
+        h1 {
+            text-align: center; 
+            margin-bottom: 20px; 
+            color: #2c3e50; 
+            font-size: 2.5em; 
+        }
+
+        table {
+            width: 100%; 
+            margin: 20px 0; 
+        }
+
+        th {
+            background-color: #3498db; 
+            color: white; 
+            font-weight: bold; 
+        }
+
+        td {
+            background-color: #fff; 
+        }
+
+        td:hover {
+            background-color: #e0f7fa; 
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container"> 
+        <h1>Your Study Hours</h1>
+        <table class="table table-bordered table-striped"> 
+            <thead>
+                <tr>
+                    <th>Subject</th>
+                    <th>Faculty</th>
+                    <th>Classroom</th>
+                    <th>Time</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for subject, faculty, classroom, time, date in study_hours %}
+                <tr>
+                    <td>{{ subject }}</td>
+                    <td>{{ faculty }}</td>
+                    <td>{{ classroom }}</td>
+                    <td>{{ time }}</td>
+                    <td>{{ date }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

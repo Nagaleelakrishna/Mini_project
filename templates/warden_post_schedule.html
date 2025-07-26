@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Add Study Hour Schedule</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #e6f7fa;
+      margin: 0;
+      padding: 0;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2c3e50;
+      margin-top: 30px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: 20px auto;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 30px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #555;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-submit,
+    .btn-home {
+      flex: 1;
+      padding: 12px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .btn-submit {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .btn-submit:hover {
+      background-color: #388e3c;
+    }
+
+    .btn-home {
+      background-color: #007BFF;
+      color: white;
+    }
+
+    .btn-home:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Add Study Hour Schedule</h2>
+
+  <div class="container">
+    <form id="scheduleForm" action="{{ url_for('add_study_hour') }}" method="POST" onsubmit="return showSuccessAlert()">
+      <label for="branch">Branch:</label>
+      <select name="branch" required>
+        <option value="">Select Branch</option>
+        <option value="CSE">CSE</option>
+        <option value="ECE">ECE</option>
+        <option value="EEE">EEE</option>
+        <option value="MECH">MECH</option>
+      </select>
+
+      <label for="year">Year:</label>
+      <select name="year" required>
+        <option value="">Select Year</option>
+        <option value="1st">1st Year</option>
+        <option value="2nd">2nd Year</option>
+        <option value="3rd">3rd Year</option>
+        <option value="4th">4th Year</option>
+      </select>
+
+      <label for="subject">Subject:</label>
+      <input type="text" name="subject" required>
+
+      <label for="faculty">Faculty:</label>
+      <input type="text" name="faculty" required>
+
+      <label for="time">Time:</label>
+      <input type="time" name="time" required>
+
+      <label for="classroom">Classroom:</label>
+      <input type="text" name="classroom" required>
+
+      <label for="date">Date:</label>
+      <input type="date" name="date" required>
+
+      <div class="button-row">
+        <button type="submit" class="btn-submit">Add Schedule</button>
+        <a href="{{ url_for('warden_home') }}" class="btn-home">← Return to Home</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+  window.onload = function () {
+    const message = "{{ message }}";
+    if (message) {
+      alert(message);
+    }
+  };
+</script>
+
+
+</body>
+</html>
